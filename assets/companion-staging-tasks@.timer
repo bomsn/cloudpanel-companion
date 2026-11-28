@@ -1,0 +1,12 @@
+[Unit]
+Description=Run the staging copy's scheduled tasks every minute without overlapping runs
+
+[Timer]
+# The first run comes 30 seconds after the timer starts (setup, an update or boot); each
+# later run a minute after the previous one ends, so runs never overlap.
+OnActiveSec=30s
+OnUnitInactiveSec=60s
+AccuracySec=5s
+
+[Install]
+WantedBy=timers.target
